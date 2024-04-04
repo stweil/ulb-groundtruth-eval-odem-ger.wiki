@@ -27,4 +27,5 @@ Try to clean the image names in the PAGE XML files:
 perl -pi -e s/MAX.// data/ger/GT-PAGE/*.xml
 # Replace PNG images by JPEG images.
 perl -pi -e s/png/jpg/ data/ger/GT-PAGE/*.xml
+perl -pi -e 's/urn.*_urn/urn/' data/ger/GT-PAGE/*.xml
 ```

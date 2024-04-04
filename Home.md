@@ -31,3 +31,8 @@ perl -pi -e s/png/jpg/ *.xml
 perl -pi -e 's/urn.*_urn/urn/' *.xml
 for xml in *.xml; do fn=${xml/.gt.xml/.jpg}; grep -q $fn $xml || echo $fn; id=$(echo $fn | sed s/+/:/g); id=${id/_ger.jpg/}; dl=$(git grep -A1 $id ../mets.xml|grep -o 'IMG_MAX_[0-9]*'); ln -sv ../OCR-D-IMG/$dl.jpg $fn; done
 ```
+
+## Extract lines
+```
+mkdir -p gt; for xml in $(find data/ger/GT-PAGE -name "*.xml"|sort); do dir=$(dirname $xml); outdir=gt/$dir; mkdir -p $outdir; echo $xml; page2img --out-dir $outdir --text --verbose $xml; done 2>&1 | tee gt/page2img.log
+```

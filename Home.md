@@ -20,3 +20,11 @@ ocrd workspace validate -a
 ```
 
 Problem: the image names and their location does not fit the image names in the PAGE XML files.
+
+Try to clean the image names in the PAGE XML files:
+```
+# Remove prefix MAX/ from image names.
+perl -pi -e s/MAX.// data/ger/GT-PAGE/*.xml
+# Replace PNG images by JPEG images.
+perl -pi -e s/png/jpg/ data/ger/GT-PAGE/*.xml
+```

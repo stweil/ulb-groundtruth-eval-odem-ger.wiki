@@ -1,0 +1,22 @@
+Welcome to the ulb-groundtruth-eval-odem-ger wiki!
+
+## Using the ground truth for training of OCR models
+
+### Image download
+
+Either get the asset 
+`ger.ocrd.zip` from https://github.com/ulb-sachsen-anhalt/ulb-groundtruth-eval-odem-ger/releases/tag/v1.0.0 or use OCR-D to download the images.
+```
+wget https://github.com/ulb-sachsen-anhalt/ulb-groundtruth-eval-odem-ger/releases/download/v1.0.0/ger.ocrd.zip
+unzip ger.ocrd.zip
+# images are now in data/OCR-D-IMG
+```
+
+or
+```
+cd data/ger
+ocrd workspace validate -a
+# images are now in data/ger/OCR-D-IMG
+```
+
+Problem: the image names and their location does not fit the image names in the PAGE XML files.

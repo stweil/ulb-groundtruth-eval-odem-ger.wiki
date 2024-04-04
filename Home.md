@@ -23,9 +23,11 @@ Problem: the image names and their location does not fit the image names in the 
 
 Try to clean the image names in the PAGE XML files:
 ```
+cd data/ger/GT-PAGE
 # Remove prefix MAX/ from image names.
-perl -pi -e s/MAX.// data/ger/GT-PAGE/*.xml
+perl -pi -e s/MAX.// *.xml
 # Replace PNG images by JPEG images.
-perl -pi -e s/png/jpg/ data/ger/GT-PAGE/*.xml
-perl -pi -e 's/urn.*_urn/urn/' data/ger/GT-PAGE/*.xml
+perl -pi -e s/png/jpg/ *.xml
+perl -pi -e 's/urn.*_urn/urn/' *.xml
+for xml in *.xml; do fn=${xml/.gt.xml/.jpg}; grep -q $fn $xml || echo $fn; id=$(echo $fn | sed s/+/:/g); id=${id/_ger.jpg/}; dl=$(git grep -A1 $id ../mets.xml|grep -o 'IMG_MAX_[0-9]*'); ln -sv ../OCR-D-IMG/$dl.jpg $fn; done
 ```

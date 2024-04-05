@@ -1,6 +1,12 @@
-Welcome to the ulb-groundtruth-eval-odem-ger wiki!
+Welcome to the ulb-groundtruth-eval-odem-* wiki!
 
 ## Using the ground truth for training of OCR models
+
+### Note
+
+Most of the documentation here can also be used for other ULB ground truth:
+- https://github.com/ulb-sachsen-anhalt/ulb-groundtruth-eval-odem-lat
+- https://github.com/ulb-sachsen-anhalt/ulb-groundtruth-eval-odem-other
 
 ### Statistics
 
@@ -18,16 +24,16 @@ unzip ger.ocrd.zip
 
 or
 ```
-cd data/ger
+cd data/*
 ocrd workspace validate -a
-# images are now in data/ger/OCR-D-IMG
+# images are now in data/*/OCR-D-IMG
 ```
 
 **Note**: the image names and their location does not fit the image names in the PAGE XML files.
 
 Try to clean the image names in the PAGE XML files:
 ```
-cd data/ger/GT-PAGE
+cd data/*/GT-PAGE
 # Remove prefix MAX/ from image names.
 perl -pi -e s/MAX.// *.xml
 # Replace PNG images by JPEG images.
@@ -40,7 +46,7 @@ for xml in *.xml; do fn=${xml/.gt.xml/.jpg}; grep -q $fn $xml || echo $fn; id=$(
 
 ### Extract lines
 ```
-mkdir -p gt; for xml in $(find data/ger/GT-PAGE -name "*.xml"|sort); do dir=$(dirname $xml); outdir=gt/$dir; mkdir -p $outdir; echo $xml; page2img --out-dir $outdir --text --verbose $xml; done 2>&1 | tee gt/page2img.log
+mkdir -p gt; for xml in $(find data/*/GT-PAGE -name "*.xml"|sort); do dir=$(dirname $xml); outdir=gt/$dir; mkdir -p $outdir; echo $xml; page2img --out-dir $outdir --text --verbose $xml; done 2>&1 | tee gt/page2img.log
 ```
 
 **Note**: Two text lines could not be extracted because the first one does not have any text on the line level, although there is text at the word level while the second one does not have any text:

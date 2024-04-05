@@ -23,7 +23,7 @@ ocrd workspace validate -a
 # images are now in data/ger/OCR-D-IMG
 ```
 
-Problem: the image names and their location does not fit the image names in the PAGE XML files.
+**Note**: the image names and their location does not fit the image names in the PAGE XML files.
 
 Try to clean the image names in the PAGE XML files:
 ```
@@ -36,12 +36,14 @@ perl -pi -e 's/urn.*_urn/urn/' *.xml
 for xml in *.xml; do fn=${xml/.gt.xml/.jpg}; grep -q $fn $xml || echo $fn; id=$(echo $fn | sed s/+/:/g); id=${id/_ger.jpg/}; dl=$(git grep -A1 $id ../mets.xml|grep -o 'IMG_MAX_[0-9]*'); ln -sv ../OCR-D-IMG/$dl.jpg $fn; done
 ```
 
+**Note**: The image heights are larger than the values given in the PAGE XML files, maybe because the images contain a footer which was not part of the original images.
+
 ### Extract lines
 ```
 mkdir -p gt; for xml in $(find data/ger/GT-PAGE -name "*.xml"|sort); do dir=$(dirname $xml); outdir=gt/$dir; mkdir -p $outdir; echo $xml; page2img --out-dir $outdir --text --verbose $xml; done 2>&1 | tee gt/page2img.log
 ```
 
-These two text lines could not be extracted because the first one does not have any text on the line level, although there is text at the word level while the second one does not have any text:
+**Note**: Two text lines could not be extracted because the first one does not have any text on the line level, although there is text at the word level while the second one does not have any text:
 - data/ger/GT-PAGE/urn+nbn+de+gbv+3+1-724074-p0061-4_ger.jpg_line_1650867207157_649.txt
 - data/ger/GT-PAGE/urn+nbn+de+gbv+3+1-792620-p1008-8_ger.jpg_line_1692090011811_943.txt
 

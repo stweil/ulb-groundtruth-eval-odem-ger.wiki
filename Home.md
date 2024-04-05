@@ -46,7 +46,7 @@ Gaͤnſe ⸗ Stall / Gaͤnſe⸗Stall, 1Joh / 1 Joh, baldigeZuruͤckkunfft / bal
 Galtlaͤa / Galilaͤa
 
 ### Zu prüfen
-glaͤubten / glaubten, ſieng / fieng, dielen / dieſen
+glaͤubten / glaubten, ſieng / fieng, dielen / dieſen, und / unnd
 D. / H.
 
 ober / oder
